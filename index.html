@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- ?v= forces browsers to fetch the new file after an update: raise the number whenever css/js change -->
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -45,7 +45,21 @@ setTimeout(function(){var el=document.getElementById('ia');document.documentElem
 if(el&&el.parentNode)el.parentNode.removeChild(el);},4500);}})();</script>
 
 <header class="top">
-  <a class="brand" href="#/" id="brand">Sarry Dwairy</a>
+  <a class="brand" href="#/" id="brand" aria-label="Sarry Dwairy, home">
+    <!-- same hexagon mark as the intro; on each return to the homepage it is
+         rebuilt from its lines, then the name slides out beside it -->
+    <svg class="brand__logo" viewBox="-6 -6 132 150" aria-hidden="true" focusable="false">
+      <line class="bl__edge l" style="--i:0" x1="8"   y1="39"  x2="8"   y2="99"/>
+      <line class="bl__edge r" style="--i:1" x1="112" y1="39"  x2="112" y2="99"/>
+      <line class="bl__edge l" style="--i:2" x1="8"   y1="39"  x2="60"  y2="9"/>
+      <line class="bl__edge r" style="--i:3" x1="112" y1="99"  x2="60"  y2="129"/>
+      <line class="bl__edge r" style="--i:4" x1="60"  y1="9"   x2="112" y2="39"/>
+      <line class="bl__edge l" style="--i:5" x1="60"  y1="129" x2="8"   y2="99"/>
+      <line class="bl__core" style="--len:120;--t:.42s" x1="60" y1="9"  x2="60"  y2="129"/>
+      <line class="bl__core" style="--len:60;--t:.62s"  x1="60" y1="66" x2="112" y2="95"/>
+    </svg>
+    <span class="brand__name">Sarry Dwairy</span>
+  </a>
   <nav class="nav" aria-label="Main">
     <a href="#/" data-nav="work">Work</a>
     <a href="#/about" data-nav="about">About</a>
@@ -77,8 +91,8 @@ if(el&&el.parentNode)el.parentNode.removeChild(el);},4500);}})();</script>
 </div>
 
 <!-- Edit your content in js/projects.js — you never need to touch app.js -->
-<script src="js/projects.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/projects.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 
 <!-- Visitor counting (GoatCounter, no cookies). Counts the first load and every page switch (#/about, #/work/...). -->
 <script>
