@@ -124,7 +124,92 @@ main:focus{ outline: none; }
 }
 .rv.is-in{ opacity: 1; transform: none; }
 
+/* Renders rise into their frame like a wall going up: the image is unclipped
+   from the bottom edge while it settles from a slight zoom. Drawings on the
+   paper plate keep the plain fade. */
+.rv.p-hero > img,
+.rv.card .card__media > img,
+.rv .fig:not(.is-plate) .fig__m > img,
+.rv.fig:not(.is-plate) .fig__m > img{
+  clip-path: inset(100% 0 0 0);
+  scale: 1.06;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1),
+              clip-path .85s cubic-bezier(.65,0,.25,1) var(--d, 0ms),
+              scale 1.1s cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
+}
+.rv.is-in.p-hero > img,
+.rv.is-in.card .card__media > img,
+.rv.is-in .fig:not(.is-plate) .fig__m > img,
+.rv.is-in.fig:not(.is-plate) .fig__m > img{ clip-path: inset(0); scale: 1; }
+
+/* ── first-visit intro ───────────────────────────────────────────────────── */
+html.is-intro{ overflow: hidden; }
+/* hold the page's own arrival until the intro lifts */
+html.is-intro .rv.is-in{ opacity: 0; transform: translateY(16px); }
+html.is-intro .rv.is-in.p-hero > img,
+html.is-intro .rv.is-in.card .card__media > img,
+html.is-intro .rv.is-in .fig:not(.is-plate) .fig__m > img,
+html.is-intro .rv.is-in.fig:not(.is-plate) .fig__m > img{ clip-path: inset(100% 0 0 0); scale: 1.06; }
+
+.ia{
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--paper); color: var(--ink);
+  transition: opacity .6s ease, visibility .6s;
+}
+.ia.is-out{ opacity: 0; visibility: hidden; }
+.ia.is-out .ia__logo, .ia.is-out p{ transform: translateY(-10px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ia__logo{ width: clamp(70px, 8vw, 96px); height: auto; overflow: visible; }
+.ia__edge{
+  stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round;
+  opacity: 0;
+  animation: ia-edge .62s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay: calc(var(--i) * 75ms + 120ms);
+}
+.ia__edge.l{ --x: -90px; }
+.ia__edge.r{ --x: 90px; }
+@keyframes ia-edge{
+  from{ opacity: 0; transform: translateX(var(--x)); }
+  to  { opacity: 1; transform: none; }
+}
+.ia__core{
+  stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round;
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: ia-draw .42s cubic-bezier(.5,0,.2,1) forwards;
+  animation-delay: var(--t);
+}
+@keyframes ia-draw{ to{ stroke-dashoffset: 0; } }
+.ia__name{
+  margin: 26px 0 0; font-weight: 500;
+  font-size: clamp(20px, 2.4vw, 30px); text-transform: uppercase;
+  letter-spacing: .34em; padding-left: .34em;   /* keeps the spaced word centred */
+  opacity: 0;
+  animation: ia-name .9s cubic-bezier(.2,.7,.2,1) 1.25s forwards;
+}
+@keyframes ia-name{
+  from{ opacity: 0; transform: translateY(8px); }
+  to  { opacity: 1; transform: none; letter-spacing: .2em; padding-left: .2em; }
+}
+.ia__rule{
+  display: block; width: 0; height: 1px; margin: 14px 0 12px;
+  background: var(--accent);
+  animation: ia-rule .5s cubic-bezier(.2,.7,.2,1) 1.6s forwards;
+}
+@keyframes ia-rule{ to{ width: 36px; } }
+.ia__role{
+  margin: 0; font-family: var(--mono); font-size: 11px;
+  letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; animation: ia-fade .5s ease 1.75s forwards;
+}
+@keyframes ia-fade{ to{ opacity: 1; } }
+
+/* lightbox: each new image settles in softly */
+.lb__img.is-swap{ animation: lb-in .38s cubic-bezier(.2,.7,.2,1); }
+@keyframes lb-in{ from{ opacity: 0; scale: .985; } }
+
 @media (prefers-reduced-motion: reduce){
+  .rv img{ clip-path: none !important; scale: none !important; }
+  .lb__img.is-swap{ animation: none; }
   html{ scroll-behavior: auto; }
   /* no movement, only a short plain fade */
   #app{ transition: opacity .2s ease; }
