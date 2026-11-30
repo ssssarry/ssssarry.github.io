@@ -277,10 +277,27 @@
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       a.classList.toggle('is-active', a.dataset.nav === page);
     });
-    if (page === 'work' && !parts[1]) applyFilter(true);
+    if (page === 'work' && !parts[1]) { applyFilter(true); drawBrand(); }
     window.scrollTo({ top: 0, behavior: 'instant' });
     reveal();
   }
+
+  /* Each arrival on the homepage rebuilds the small logo top-left from its
+     lines, then uncovers the name. Not while the first-visit intro is on. */
+  var brand = document.getElementById('brand');
+  function drawBrand() {
+    if (document.documentElement.classList.contains('is-intro')) return;
+    brand.classList.remove('is-drawing');
+    void brand.offsetWidth;               // restart the animation
+    brand.classList.add('is-drawing');
+  }
+  // clicking Home or the logo while already on the homepage replays it too
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#/"]');
+    if (!a || location.hash.replace(/^#\/?/, '') !== '') return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    drawBrand();
+  });
 
   /* ── motion ──────────────────────────────────────────────────────────────
      Three quiet moves, nothing else:
@@ -416,7 +433,7 @@
     top.classList.toggle('is-scrolled', window.scrollY > 8);
   }, { passive: true });
 
-  document.getElementById('brand').textContent = SITE.name;
+  document.querySelector('#brand .brand__name').textContent = SITE.name;
   document.getElementById('footName').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name;
   document.getElementById('footYear').textContent = SITE.role;
 
