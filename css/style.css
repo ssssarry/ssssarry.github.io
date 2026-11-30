@@ -86,7 +86,37 @@ main:focus{ outline: none; }
   transition: border-color .2s;
 }
 .top.is-scrolled{ border-bottom-color: var(--line); }
-.brand{ font-weight: 600; letter-spacing: -.01em; }
+.brand{ font-weight: 600; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 10px; }
+.brand__logo{ width: auto; height: 22px; flex: none; overflow: visible; }
+.bl__edge{ stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.bl__core{ stroke: var(--accent); stroke-width: 9; stroke-linecap: round; }
+.brand__name{ display: inline-block; white-space: nowrap; }
+
+/* homepage return: the hexagon is rebuilt from its sides, the copper lines
+   draw in, then the name is uncovered left to right (about 1.1 s) */
+.brand.is-drawing .bl__edge{
+  animation: bl-edge .5s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.bl__edge.l{ --x: -40px; }
+.bl__edge.r{ --x: 40px; }
+@keyframes bl-edge{
+  from{ opacity: 0; transform: translateX(var(--x)); }
+  to  { opacity: 1; transform: none; }
+}
+.brand.is-drawing .bl__core{
+  animation: bl-draw .32s cubic-bezier(.5,0,.2,1) both;
+  animation-delay: var(--t);
+}
+@keyframes bl-draw{
+  from{ stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+  to  { stroke-dasharray: var(--len); stroke-dashoffset: 0; }
+}
+.brand.is-drawing .brand__name{ animation: bl-name .6s cubic-bezier(.2,.7,.2,1) .7s both; }
+@keyframes bl-name{
+  from{ clip-path: inset(0 100% 0 0); transform: translateX(-6px); opacity: .3; }
+  to  { clip-path: inset(0 0 0 0);    transform: none;             opacity: 1; }
+}
 .nav{ display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
 .theme{
   display: inline-flex; align-items: center; justify-content: center;
@@ -209,6 +239,7 @@ html.is-intro .rv.is-in.fig:not(.is-plate) .fig__m > img{ clip-path: inset(100% 
 
 @media (prefers-reduced-motion: reduce){
   .rv img{ clip-path: none !important; scale: none !important; }
+  .brand.is-drawing *{ animation: none !important; }
   .lb__img.is-swap{ animation: none; }
   html{ scroll-behavior: auto; }
   /* no movement, only a short plain fade */
