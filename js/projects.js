@@ -285,7 +285,7 @@ var PROJECTS = [
         heading: 'Stone, shade & courtyards',
         blocks: [
           { type: 'split',
-            img: { src: 'assets/images/hotel/courtyard-dusk.jpg', caption: 'Between old and new at dusk' },
+            img: { src: 'assets/images/hotel/courtyard-dusk.jpg', caption: 'Between old and new' },
             heading: 'One stone, two ways of cutting it',
             text: 'The restored buildings keep their rough, hand-laid rubble limestone. The new wings use the same honey stone from the same land, cut into long, thin, chisel-dressed courses with tight joints, so old and new read as one family that differs only in how the stone is worked.' },
           { type: 'split', side: 'right',
