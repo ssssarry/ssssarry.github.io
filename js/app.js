@@ -375,6 +375,9 @@
     var im = lbList[lbAt];
     lbImg.src = im.src;
     lbImg.alt = im.alt;
+    lbImg.classList.remove('is-swap');   // restart the soft settle-in
+    void lbImg.offsetWidth;
+    lbImg.classList.add('is-swap');
     var f = im.closest('figure');
     var parts = f ? [].map.call(f.querySelectorAll('.cap__n, .cap__t, .cap__s'), function (n) { return n.textContent; }).filter(Boolean) : [];
     if (f && !parts.length && f.querySelector('figcaption')) parts = [f.querySelector('figcaption').textContent];
@@ -441,6 +444,30 @@
   });
   if (sysDark.addEventListener) sysDark.addEventListener('change', syncThemeBtn);
   syncThemeBtn();
+
+  /* ── first-visit intro ─────────────────────────────────────────────────────
+     index.html has already removed #ia if it was seen this visit or if the
+     visitor prefers reduced motion. Otherwise it lifts after ~2.6 s, or at
+     once on a click, key, scroll or touch; then the page arrives as usual. */
+  var ia = document.getElementById('ia');
+  // every route already starts at the top; stop the browser restoring an old
+  // scroll position underneath the intro, which would jump once it lifts
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (ia) {
+    var iaDone = false;
+    var endIntro = function () {
+      if (iaDone) return;
+      iaDone = true;
+      ia.classList.add('is-out');
+      root.classList.remove('is-intro');
+      try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* private mode */ }
+      setTimeout(function () { if (ia.parentNode) ia.parentNode.removeChild(ia); }, 700);
+    };
+    setTimeout(endIntro, 2600);
+    ['click', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, endIntro, { once: true, passive: true });
+    });
+  }
 
   window.addEventListener('hashchange', go);
   go();
