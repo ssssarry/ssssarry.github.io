@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<!-- ?v= forces browsers to fetch the new file after an update: raise the number whenever css/js change -->
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -38,7 +39,10 @@
 <script>(function(){var seen=false;try{seen=sessionStorage.getItem('introSeen')==='1';}catch(e){}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(seen||calm){var el=document.getElementById('ia');el.parentNode.removeChild(el);}
-else{document.documentElement.classList.add('is-intro');}})();</script>
+else{document.documentElement.classList.add('is-intro');
+/* safety net: if the script that ends the intro never runs, lift it anyway */
+setTimeout(function(){var el=document.getElementById('ia');document.documentElement.classList.remove('is-intro');
+if(el&&el.parentNode)el.parentNode.removeChild(el);},4500);}})();</script>
 
 <header class="top">
   <a class="brand" href="#/" id="brand">Sarry Dwairy</a>
@@ -73,8 +77,8 @@ else{document.documentElement.classList.add('is-intro');}})();</script>
 </div>
 
 <!-- Edit your content in js/projects.js — you never need to touch app.js -->
-<script src="js/projects.js"></script>
-<script src="js/app.js"></script>
+<script src="js/projects.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 
 <!-- Visitor counting (GoatCounter, no cookies). Counts the first load and every page switch (#/about, #/work/...). -->
 <script>
