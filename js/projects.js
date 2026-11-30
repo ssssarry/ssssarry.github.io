@@ -76,37 +76,37 @@ var PROJECTS = [
       ['Program',    'Arrival and departure halls, passport control, customs and baggage inspection, bus and truck inspection, staff and security offices']
     ],
     summary: [
-      'For more than two decades almost all movement between Jordan and Palestine has passed through a single crossing, the King Hussein Bridge, turning a short threshold into a long, congested and disorienting experience.',
-      'The thesis proposes reopening the historic Damia (Adam) Bridge, closed since the late 1990s, as a secondary crossing, and argues that much of the stress of crossing a border is spatial: unclear routes, scattered buildings and overlapping flows. The design answers with order, legibility and shade, so that security and human dignity can share the same building.'
+      'For more than two decades almost all passenger traffic across the Jordan River has relied on a single crossing, the Allenby / King Hussein Bridge. Demand has long outgrown its capacity, turning a short threshold into a long, congested and disorienting journey.',
+      'The thesis proposes reopening the historic Damia (Adam) Bridge, closed since the late 1990s, as a secondary crossing, and argues that much of the stress of crossing a border is spatial: unclear routes, scattered buildings and overlapping flows. The design answers with order, legibility and shade, so that security, efficiency and traveller comfort can share the same building.'
     ],
     sections: [
       {
         label: 'Part I',
         heading: 'Restoring regional mobility',
-        text: 'The research compares three possible sites along the Jordan–Palestine boundary and makes the case for Damia: a historic link between Amman, Salt, Jericho and Nablus, with room for separated flows and staged control. It covers climate, topography, land use and access, and three precedents: the Sarpi Border Checkpoint, the Feynan Eco-Lodge and the Shahinshahr Bus Terminal.',
+        text: 'The research compares three possible sites along the Jordan River and makes the case for Damia: a historic river crossing on the route between Amman, Salt and Nablus, with room for separated flows and staged control. It covers climate, topography, land use and access, and three precedents: the Sarpi Border Checkpoint, the Feynan Eco-Lodge and the Shahinshahr Bus Terminal.',
         blocks: [
           { type: 'stats', items: [
-            { value: '1',      label: 'operational passenger crossing for more than five million Palestinians' },
-            { value: '7,000',  label: 'travellers try to cross each day; about 4,500 are allowed through' },
-            { value: '6–12 h', label: 'average journey from Ramallah to Amman, most of it spent queuing' },
+            { value: '1',      label: 'main passenger crossing over the Jordan River, carrying millions of journeys a year' },
+            { value: '7,000',  label: 'travellers a day at peak, against a daily processing capacity of about 4,500' },
+            { value: '6–12 h', label: 'typical door-to-door journey through the crossing, most of it spent waiting' },
             { value: '−357 m', label: 'site elevation, on the valley floor beside the Damia Bridge' }
           ] },
-          { type: 'plate', blend: false, img: { src: 'assets/images/thesis/site-analysis.jpg', caption: 'The site: the Jordan River as natural border, the historic Damia Bridge and the project plot' } },
+          { type: 'plate', blend: false, img: { src: 'assets/images/thesis/site-analysis.jpg', caption: 'The site: the Jordan River, the historic Damia Bridge and the project plot' } },
           { type: 'grid', cols: 3, plate: true, blend: false, ratio: '3 / 2', items: [
-            { src: 'assets/images/thesis/regional-context.jpg', caption: 'Regional context: Damia and King Hussein bridges' },
+            { src: 'assets/images/thesis/regional-context.jpg', caption: 'Regional context: the Damia and Allenby / King Hussein bridges' },
             { src: 'assets/images/thesis/site-metrics.jpg',     caption: 'Site boundary' },
             { src: 'assets/images/thesis/land-use.jpg',         caption: 'Land use and built area' },
             { src: 'assets/images/thesis/contours.jpg',         caption: 'Topography and contours' },
             { src: 'assets/images/thesis/street-hierarchy.jpg', caption: 'Access and street hierarchy' },
             { src: 'assets/images/thesis/sun-diagram.jpg',      caption: 'Sun path and exposure' }
           ] },
-          { type: 'steps', heading: 'From crisis to connection', items: [
-            { title: 'Current border crisis',          text: 'The King Hussein Bridge is overloaded, causing long queues and undignified travel conditions.' },
+          { type: 'steps', heading: 'From congestion to connection', items: [
+            { title: 'A capacity bottleneck',          text: 'The Allenby / King Hussein Bridge carries more travellers than it was built for, causing long queues and hard travel conditions.' },
             { title: 'Regional mobility imbalance',    text: 'A single active crossing concentrates pressure and fragments movement across the region.' },
-            { title: 'Untapped potential of Damia',    text: 'A historic crossing between Amman, Salt, Jericho and Nablus, inactive since the late 1990s but still full of potential.' },
-            { title: 'Project intent',                 text: 'Reactivate Damia as a humane, efficient and culturally grounded Jordan–Palestine crossing.' },
+            { title: 'Untapped potential of Damia',    text: 'A historic river crossing in the central Jordan Valley, inactive since the late 1990s but still full of potential.' },
+            { title: 'Project intent',                 text: 'Reactivate Damia as an efficient, comfortable and culturally grounded secondary passenger crossing.' },
             { title: 'Architectural strategy',         text: 'Organise flows, humanise waiting and coordinate border operations.' },
-            { title: 'Regional impact',                text: 'Balanced mobility, less pressure on existing crossings and stronger exchange: a gateway of coexistence.' }
+            { title: 'Regional impact',                text: 'Balanced mobility, less pressure on the existing crossing and easier everyday travel: a well-connected regional gateway.' }
           ] }
         ]
       },
@@ -116,8 +116,8 @@ var PROJECTS = [
         text: 'All border functions are organised along a single linear axis that structures arrival, processing, waiting and release. Opposing flows run on separate spines. The mass is split into readable volumes (public, semi-controlled, controlled, restricted), reconnected by shaded overhangs, and covered by an organic dome roofscape that echoes the mountains flanking the valley.',
         blocks: [
           { type: 'flow', heading: 'The crossing sequence', rows: [
-            { label: 'Westbound · Jordan → Palestine', steps: ['Arrival', 'Security screening', 'Passport control', 'Luggage inspection', 'Release'] },
-            { label: 'Eastbound · Palestine → Jordan', steps: ['Arrival', 'Security screening', 'Passport control', 'Luggage inspection', 'Release'] }
+            { label: 'Westbound · departing', steps: ['Arrival', 'Security screening', 'Passport control', 'Luggage inspection', 'Release'] },
+            { label: 'Eastbound · arriving', steps: ['Arrival', 'Security screening', 'Passport control', 'Luggage inspection', 'Release'] }
           ] },
           { type: 'grid', cols: 4, plate: true, ratio: '3 / 2', items: [
             { src: 'assets/images/thesis/morph-1-linear.jpg',   caption: 'Linear mass: the main crossing axis' },
@@ -136,8 +136,8 @@ var PROJECTS = [
               { color: '#d1b19c', label: 'Horizontal circulation' }
             ],
             heading: 'Program as a readable order',
-            text: ['Two mirrored processing masses flank a central operations building. Each mass carries the full border sequence for one direction of travel, all on the ground floor; the three-storey central building holds the staff and security functions that run the crossing.', 'Because the masses are mirrored, a traveller from either country meets the same clear order of spaces, and the hierarchy of the crossing can be read from the building itself rather than from signs.'] },
-          { type: 'quote', text: 'The border is reframed from a site of pressure and confusion into a composed architectural threshold.' }
+            text: ['Two mirrored processing masses flank a central operations building. Each mass carries the full border sequence for one direction of travel, all on the ground floor; the three-storey central building holds the staff and security functions that run the crossing.', 'Because the masses are mirrored, a traveller in either direction meets the same clear order of spaces, and the hierarchy of the crossing can be read from the building itself rather than from signs.'] },
+          { type: 'quote', text: 'The crossing is reframed from a place of pressure and confusion into a composed architectural threshold.' }
         ]
       },
       {
@@ -148,20 +148,19 @@ var PROJECTS = [
           { type: 'plate', img: { src: 'assets/images/thesis/site-plan.jpg', caption: 'Site plan', scale: '1:500' } },
           { type: 'grid', cols: 2, plate: true, ratio: '4 / 3', items: [
             { src: 'assets/images/thesis/ground-floor.jpg', caption: 'Ground floor', scale: '1:400' },
-            { src: 'assets/images/thesis/first-floor.jpg',  caption: 'First floor',  scale: '1:400' }
+            // w: shown at true scale next to the ground floor (same 1:400 sheet scale)
+            { src: 'assets/images/thesis/first-floor.jpg',  caption: 'First floor',  scale: '1:400', w: '67%' }
           ] },
           { type: 'plate', size: 'medium', img: { src: 'assets/images/thesis/processing-hall.jpg', caption: 'Security and processing hall', scale: '1:100' } },
           { type: 'stack', items: [
             { src: 'assets/images/thesis/section-aa.jpg',      caption: 'Section A–A',     scale: '1:200' },
-            { src: 'assets/images/thesis/section-bb.jpg',      caption: 'Section B–B',     scale: '1:200' },
+            // B–B and East are drawn at the same 1:200 as A–A and North, so they keep their true relative length
+            { src: 'assets/images/thesis/section-bb.jpg',      caption: 'Section B–B',     scale: '1:200', w: '75%' },
             { src: 'assets/images/thesis/elevation-north.jpg', caption: 'North elevation', scale: '1:200' },
-            { src: 'assets/images/thesis/elevation-east.jpg',  caption: 'East elevation',  scale: '1:200' }
+            { src: 'assets/images/thesis/elevation-east.jpg',  caption: 'East elevation',  scale: '1:200', w: '75%' }
           ] },
           { type: 'split', side: 'right', plate: true,
-            imgs: [
-              { src: 'assets/images/thesis/wall-section-1.jpg', caption: 'Wall section: column and roof' },
-              { src: 'assets/images/thesis/wall-section-2.jpg', caption: 'Wall section: façade and screen' }
-            ],
+            img: { src: 'assets/images/thesis/wall-section.jpg', caption: 'Wall section: column and roof, façade and screen' },
             heading: 'Structure and shade',
             text: 'Branching, tree-like columns carry the deep shaded overhangs and the gentle curve of the domes; a vertical screen shades the glazed façade from the low valley sun.' }
         ]
@@ -193,13 +192,12 @@ var PROJECTS = [
       },
       {
         label: 'Exhibition',
-        heading: 'The graduation boards',
-        text: 'Both 1500 × 2300 mm boards as exhibited: research (Phase I) and final design (Phase II). Click to view full size.',
+        heading: 'The graduation board',
+        text: 'The final design board (1500 × 2300 mm) as exhibited. Click to view full size.',
         blocks: [
-          { type: 'grid', cols: 2, plate: true, blend: false, items: [
-            { src: 'assets/images/thesis/poster-research.jpg', caption: 'Phase I: Restoring Regional Mobility' },
-            { src: 'assets/images/thesis/poster-design.jpg',   caption: 'Phase II: Landscape of Passage' }
-          ] }
+          // The Phase I research board (poster-research.jpg) is kept in assets but not shown.
+          { type: 'plate', size: 'medium', blend: false,
+            img: { src: 'assets/images/thesis/poster-design.jpg', caption: 'Phase II: Landscape of Passage' } }
         ]
       }
     ]
@@ -243,14 +241,7 @@ var PROJECTS = [
         heading: 'Past and present, side by side',
         blocks: [
           { type: 'quote', text: 'Rooted in heritage, shaped by the land: where past and present live side by side.' },
-          { type: 'grid', cols: 3, plate: true, ratio: '3 / 2', items: [
-            { src: 'assets/images/hotel/morph-1-site.jpg',  caption: 'One platform across the slope' },
-            { src: 'assets/images/hotel/morph-2-cut.jpg',   caption: 'Cut into linear bars' },
-            { src: 'assets/images/hotel/morph-3-level.jpg', caption: 'Levelled to the terraces' },
-            { src: 'assets/images/hotel/morph-4-shift.jpg', caption: 'Shifted along the contours' },
-            { src: 'assets/images/hotel/morph-5-link.jpg',  caption: 'Linked by a through-route' },
-            { src: 'assets/images/hotel/morph-6-final.jpg', caption: 'Settled among the trees' }
-          ] },
+          { type: 'plate', img: { src: 'assets/images/hotel/morphology.jpg', caption: 'Morphology: one platform across the slope is cut into bars, levelled to the terraces, shifted along the contours, linked by a through-route and settled among the trees' } },
           { type: 'split', side: 'right', plate: true,
             img: { src: 'assets/images/hotel/massing-exploded.jpg', caption: 'Exploded massing' },
             heading: 'Old and new, layered',
@@ -266,10 +257,8 @@ var PROJECTS = [
             { src: 'assets/images/hotel/first-floor.jpg',  caption: 'First floor' }
           ] },
           { type: 'stack', items: [
-            { src: 'assets/images/hotel/section-1.jpg',   caption: 'Section through the guest wing' },
-            { src: 'assets/images/hotel/section-2.jpg',   caption: 'Section along the slope' },
-            { src: 'assets/images/hotel/elevation-1.jpg', caption: 'Elevation' },
-            { src: 'assets/images/hotel/elevation-2.jpg', caption: 'Elevation' }
+            { src: 'assets/images/hotel/sections.jpg',   caption: 'Sections: through the guest wing (top) and along the slope (bottom)' },
+            { src: 'assets/images/hotel/elevations.jpg', caption: 'Elevations' }
           ] },
           { type: 'split', plate: true,
             imgs: [
@@ -347,10 +336,11 @@ var PROJECTS = [
             { src: 'assets/images/coe/first-floor.jpg',  caption: 'First floor: studios, fabrication lab, exhibition' }
           ] },
           { type: 'stack', items: [
-            { src: 'assets/images/coe/elevation-1.jpg', caption: 'Elevation' },
+            // w: same poster scale, so each drawing keeps its true length relative to the widest one
+            { src: 'assets/images/coe/elevation-1.jpg', caption: 'Elevation', w: '71%' },
             { src: 'assets/images/coe/elevation-2.jpg', caption: 'Elevation in the pines' },
-            { src: 'assets/images/coe/section-1.jpg',   caption: 'Section' },
-            { src: 'assets/images/coe/section-2.jpg',   caption: 'Section through the screen façade' }
+            { src: 'assets/images/coe/section-1.jpg',   caption: 'Section', w: '78%' },
+            { src: 'assets/images/coe/section-2.jpg',   caption: 'Section through the screen façade', w: '73%' }
           ] },
           { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/detail-plan.jpg', caption: 'Detail plan' } }
         ]

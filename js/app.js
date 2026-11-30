@@ -32,7 +32,10 @@
     if (!img.src) {
       return '<div class="ph" style="aspect-ratio:' + esc(ratio) + '"><span>' + esc(label) + '</span></div>';
     }
-    return '<img src="' + esc(img.src) + '" alt="' + esc(img.caption || label) + '" loading="lazy"' +
+    // img.w: draw this image smaller than its frame, e.g. '75%', so drawings
+    // at the same scale keep their true relative size side by side
+    var w = img.w ? ' style="--w:' + esc(img.w) + '"' : '';
+    return '<img src="' + esc(img.src) + '" alt="' + esc(img.caption || label) + '" loading="lazy"' + w +
       ' data-label="' + esc(label) + '" data-ratio="' + esc(ratio) + '"' +
       (opts.zoom ? ' data-zoom' : '') + '>';
   }
