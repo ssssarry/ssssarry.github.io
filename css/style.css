@@ -401,6 +401,10 @@ html.is-intro .rv.is-in.fig:not(.is-plate) .fig__m > img{ clip-path: inset(100% 
 .fig__m > img{ width: 100%; cursor: zoom-in; }
 .fig__m.has-r{ aspect-ratio: var(--r); }
 .fig__m.has-r > img, .fig__m.has-r > .ph{ width: 100%; height: 100%; object-fit: cover; }
+/* true-scale sizing (projects.js `w`): the drawing sits smaller, centred in its frame */
+.fig__m.has-r{ display: flex; align-items: center; justify-content: center; }
+.fig__m > img[style*="--w"]{ display: block; width: var(--w); margin: 0 auto; }
+.fig__m.has-r > img[style*="--w"]{ width: var(--w); height: var(--w); }
 
 /* the plate: drawings lose their own white sheet and sit on one shared paper */
 .is-plate .fig__m{ background: var(--plate); padding: clamp(14px, 3.2%, 44px); }
@@ -421,8 +425,9 @@ html.is-intro .rv.is-in.fig:not(.is-plate) .fig__m > img{ clip-path: inset(100% 
 .blk--full{ margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); }
 .blk--full .cap{ padding: 0 var(--gut); }
 
-.blk--plate.blk--medium{ width: min(100%, 75%); margin-left: auto; }
-.blk--plate.blk--small{ width: min(100%, 50%); margin-left: auto; }
+/* narrower plates sit centred on the page axis, not pushed to the right edge */
+.blk--plate.blk--medium{ width: min(100%, 75%); margin-left: auto; margin-right: auto; }
+.blk--plate.blk--small{ width: min(100%, 50%); margin-left: auto; margin-right: auto; }
 
 .blk--grid{ display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
 .blk--grid.c2{ --cols: 2; } .blk--grid.c3{ --cols: 3; } .blk--grid.c4{ --cols: 4; }
