@@ -297,8 +297,8 @@ var PROJECTS = [
     title: 'Center of Excellence',
     subtitle: 'A medical education centre in the pine woods of the University of Jordan, broken into pavilions around green courts',
     year: '2024–25',
-    cover: { src: 'assets/images/coe/hero-stair.jpg', label: 'Entrance stair' },
-    hero:  { src: 'assets/images/coe/hero-stair.jpg', label: 'Entrance stair' },
+    cover: { src: 'assets/images/coe/pool-court.jpg', label: 'The court' },
+    hero:  { src: 'assets/images/coe/pool-court.jpg', label: 'The court' },
     facts: [
       ['Type',     'Education · medical training'],
       ['Location', 'University of Jordan, Amman'],
@@ -361,21 +361,22 @@ var PROJECTS = [
       },
       {
         label: 'Spaces',
-        heading: 'Brick, shade & the forest',
+        heading: 'Brick, shade & the pines',
         blocks: [
-          { type: 'full', img: { src: 'assets/images/coe/forest.jpg', caption: 'The pavilions on the forest path' } },
-          { type: 'grid', cols: 2, ratio: '3 / 2', items: [
-            { src: 'assets/images/coe/ext-screen.jpg', caption: 'Brick screen and terrace' },
-            { src: 'assets/images/coe/ext-lawn.jpg',   caption: 'Pavilions on the lawn' }
+          { type: 'full', img: { src: 'assets/images/coe/pool-court.jpg', caption: 'The court: pool, benches and brick screens' } },
+          { type: 'grid', cols: 2, ratio: '16 / 9', items: [
+            { src: 'assets/images/coe/court-hero.jpg',     caption: 'The screen pavilion from the pine lawn' },
+            { src: 'assets/images/coe/context-aerial.jpg', caption: 'Five pavilions around a court in the pine woods' }
           ] },
           { type: 'split', side: 'right',
-            img: { src: 'assets/images/coe/colonnade.jpg', caption: 'Covered walk along the screen' },
+            img: { src: 'assets/images/coe/screen-walk.jpg', caption: 'Covered walk behind the screen' },
             heading: 'Filtered light',
             text: 'Covered walks run along the brick screens, which cast moving patterns of light and shadow into the circulation and the rooms behind.' },
-          { type: 'grid', cols: 2, ratio: '3 / 2', items: [
-            { src: 'assets/images/coe/int-library.jpg', caption: 'Library and study hall' },
-            { src: 'assets/images/coe/int-lab.jpg',     caption: 'Simulation lab' }
-          ] }
+          { type: 'grid', cols: 2, ratio: '16 / 9', items: [
+            { src: 'assets/images/coe/library-screen.jpg', caption: 'Library beside the screen' },
+            { src: 'assets/images/coe/simlab-seated.jpg',  caption: 'Simulation lab' }
+          ] },
+          { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/key-plan.jpg', caption: 'Key plan: where each view was taken' } }
         ]
       }
     ]
