@@ -91,15 +91,13 @@ var PROJECTS = [
             { value: '6–12 h', label: 'typical door-to-door journey through the crossing, most of it spent waiting' },
             { value: '−357 m', label: 'site elevation, on the valley floor beside the Damia Bridge' }
           ] },
-          { type: 'plate', blend: false, img: { src: 'assets/images/thesis/site-analysis.jpg', caption: 'The site: the Jordan River, the historic Damia Bridge and the project plot' } },
-          { type: 'grid', cols: 3, plate: true, blend: false, ratio: '3 / 2', items: [
-            { src: 'assets/images/thesis/regional-context.jpg', caption: 'Regional context: the Damia and Allenby / King Hussein bridges' },
-            { src: 'assets/images/thesis/site-metrics.jpg',     caption: 'Site boundary' },
-            { src: 'assets/images/thesis/land-use.jpg',         caption: 'Land use and built area' },
-            { src: 'assets/images/thesis/contours.jpg',         caption: 'Topography and contours' },
-            { src: 'assets/images/thesis/street-hierarchy.jpg', caption: 'Access and street hierarchy' },
-            { src: 'assets/images/thesis/sun-diagram.jpg',      caption: 'Sun path and exposure' }
-          ] },
+          // Earlier booklet maps (site-analysis, regional-context, site-metrics, land-use, contours,
+          // street-hierarchy, sun-diagram) are kept in assets but replaced by the two drawings below.
+          { type: 'split', plate: true,
+            img: { src: 'assets/images/thesis/regional-diagram.jpg', caption: 'Two crossings on one river' },
+            heading: 'A second crossing',
+            text: 'Damia lies about 25 km upstream of the Allenby / King Hussein Bridge, on the old route that climbs from the valley to Salt and Amman. Reopening it splits the load between two crossings instead of one.' },
+          { type: 'plate', img: { src: 'assets/images/thesis/site-drawing.jpg', caption: 'Site analysis: the plot between the river thicket, the bridge road and the fields' } },
           { type: 'steps', heading: 'From congestion to connection', items: [
             { title: 'A capacity bottleneck',          text: 'The Allenby / King Hussein Bridge carries more travellers than it was built for, causing long queues and hard travel conditions.' },
             { title: 'Regional mobility imbalance',    text: 'A single active crossing concentrates pressure and fragments movement across the region.' },
@@ -324,7 +322,7 @@ var PROJECTS = [
             img: { src: 'assets/images/coe/morph-4-final.jpg', caption: 'Final form: pavilions around open courts' },
             heading: 'Courts between the trees',
             text: 'Each function gets its own pavilion. The gaps between them become shaded courts and paths through the existing pines, so the woods run through the building instead of stopping at its edge.' },
-          { type: 'plate', img: { src: 'assets/images/coe/site-plan.jpg', caption: 'Site plan: the pavilions among the pines' } }
+          { type: 'plate', img: { src: 'assets/images/coe/dwg-site-plan.jpg', caption: 'Site plan: the pavilions among the pines' } }
         ]
       },
       {
@@ -332,16 +330,17 @@ var PROJECTS = [
         heading: 'Plans, sections & elevations',
         blocks: [
           { type: 'grid', cols: 2, plate: true, ratio: '5 / 4', items: [
-            { src: 'assets/images/coe/ground-floor.jpg', caption: 'Ground floor: auditorium, library, OSCE exams, café' },
-            { src: 'assets/images/coe/first-floor.jpg',  caption: 'First floor: studios, fabrication lab, exhibition' }
+            { src: 'assets/images/coe/dwg-ground-floor.jpg', caption: 'Ground floor: auditorium, library, OSCE exams, café' },
+            { src: 'assets/images/coe/dwg-first-floor.jpg',  caption: 'First floor: lecture halls, studios, exhibition, offices' }
           ] },
+          { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/dwg-second-floor.jpg', caption: 'Second floor: simulation labs in the east wing' } },
           { type: 'stack', items: [
-            // w: same poster scale, so each drawing keeps its true length relative to the widest one
-            { src: 'assets/images/coe/elevation-1.jpg', caption: 'Elevation', w: '71%' },
-            { src: 'assets/images/coe/elevation-2.jpg', caption: 'Elevation in the pines' },
-            { src: 'assets/images/coe/section-1.jpg',   caption: 'Section', w: '78%' },
-            { src: 'assets/images/coe/section-2.jpg',   caption: 'Section through the screen façade', w: '73%' }
+            { src: 'assets/images/coe/dwg-elevation-north.jpg', caption: 'North elevation: brick screens over glazing' },
+            { src: 'assets/images/coe/dwg-elevation-south.jpg', caption: 'South elevation: the screens from the pine lawn' },
+            { src: 'assets/images/coe/dwg-section-long.jpg',    caption: 'Long section: three pavilions, the auditorium and the parking below' },
+            { src: 'assets/images/coe/dwg-section-court.jpg',   caption: 'Section through the court' }
           ] },
+          { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/dwg-wall-section.jpg', caption: 'Wall section through the brick screen' } },
           { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/detail-plan.jpg', caption: 'Detail plan' } }
         ]
       },
@@ -375,6 +374,10 @@ var PROJECTS = [
           { type: 'grid', cols: 2, ratio: '16 / 9', items: [
             { src: 'assets/images/coe/library-screen.jpg', caption: 'Library beside the screen' },
             { src: 'assets/images/coe/simlab-seated.jpg',  caption: 'Simulation lab' }
+          ] },
+          { type: 'grid', cols: 2, ratio: '16 / 9', items: [
+            { src: 'assets/images/coe/auditorium-back.jpg',  caption: 'Auditorium from the back rows' },
+            { src: 'assets/images/coe/auditorium-stage.jpg', caption: 'Auditorium from the stage' }
           ] },
           { type: 'plate', size: 'medium', img: { src: 'assets/images/coe/key-plan.jpg', caption: 'Key plan: where each view was taken' } }
         ]
